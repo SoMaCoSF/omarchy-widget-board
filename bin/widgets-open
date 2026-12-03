@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+# Ghost Catalog: SOM-DOC-11063 | somacomarchy.widgets | SoMaCoSF
+"""The widgets panel's open receipt: the panel calls this
+once per open; it appends one record to this panel's own
+log and mirrors it into imbuuid-mem when that plugin is
+present (kind panel, body.surface widgets — the absence is
+stated on the record when it is not). Prints the record.
+
+Usage: widgets-open
+"""
+
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import widgetslib as lib  # noqa: E402
+
+
+def main(argv):
+    probe = lib.build_probe()
+    sections = probe["board"]["sections"]
+    cards = sum(len(s["cards"]) for s in sections)
+    record = lib.append_record(
+        "open",
+        "widget board opened — %d sections, %d cards, "
+        "machinery %s" % (len(sections), cards,
+                          probe["machinery"]["state"]),
+        {"sections": [s["id"] for s in sections],
+         "cards": cards,
+         "machinery": probe["machinery"]["state"]})
+    print(json.dumps(record))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
