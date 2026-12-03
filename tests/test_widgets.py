@@ -459,7 +459,7 @@ class TestQmlStructure(unittest.TestCase):
             ROOT, "manifest.json")))
         self.assertEqual(manifest["id"],
                          "somacomarchy.widgets")
-        self.assertEqual(manifest["version"], "0.1.0")
+        self.assertEqual(manifest["version"], "0.1.1")
         self.assertEqual(manifest["kinds"],
                          ["service", "panel"])
         for entry in manifest["entryPoints"].values():

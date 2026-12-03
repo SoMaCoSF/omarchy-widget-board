@@ -206,3 +206,35 @@ pass anywhere.
 - **The fleet index row is Witness's act** — this build
   ships the repo; the index bump lands with the fleet
   record, not here.
+
+## QML load gate — v0.1.1 (2026-12-03)
+
+- **The gate (fleet law).** Founder order, 2026-12-03
+  ~04:28 PT: every panel ships with a load gate, after
+  somacomarchy.forma's panel failed to launch on the
+  founder's box for a type-mismatched QML initializer no
+  structural test could see (forma 0.4.3 proved the
+  pattern). `tests/qml_load_gate.py` loads Panel.qml, Service.qml and Content.qml
+  under a real Qt6 runtime — the fleet qml-rig's venv,
+  stubs and registered types, the surfaces' own processes
+  running against a fixture HOME — captures every Qt
+  warning, and fails on any invalid-assignment warning
+  or any surface that errors or fails to create.
+  `tests/test_widgets_qml_gate.py` drives it from the suite (stated
+  skip when no rig is reachable, the fleet discipline).
+- **Result.** First run on the v0.1.0 bytes: PASS —
+  all three surfaces created, zero component errors,
+  zero invalid assignments. Recorded warnings come from
+  the hosted file widgets (the pinned, byte-unmodified
+  weather.qml / KLang.qml): the rig's Quickshell stub
+  has no `env()` function those files call, and
+  weather.qml's `Unable to assign double to int` lines
+  fire inside the hosted widget, not in the board's own
+  surfaces. The hosted files stay byte-unmodified by
+  design (SOM-DOC-11059 pin); the board's own surfaces
+  are clean. No defect found in the board; no QML
+  changed.
+- **Grades, honestly.** Suite tally in the ship record.
+  The gate proves the surfaces INSTANTIATE under a real
+  Qt runtime; layout, look and feel on the device remain
+  the founder's box grade, as every wave before.
